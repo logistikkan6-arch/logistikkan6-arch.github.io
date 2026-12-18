@@ -1,4 +1,4 @@
-const BUILD_ID = 'c07c8af23b1c8c89';
+const BUILD_ID = 'gscp-20261218-1';
 const CACHE_PREFIX = 'gudangsembako-shell-';
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD_ID}`;
 const PRECACHE_ASSETS = [

@@ -240,6 +240,14 @@
         apply();
     });
 
+    window.addEventListener('storage', event => {
+        if (event.key !== STORAGE_KEY) return;
+        let next = null;
+        try { next = JSON.parse(event.newValue || 'null'); } catch { next = null; }
+        current = normalize(next);
+        apply();
+    });
+
     window.GudangControl = {
         STORAGE_KEY,
         THEMES,

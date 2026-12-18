@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="themes-extra.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" integrity="sha384-Kk5SjBOKprEnGfyBWfD2zROFd1Cu8kwOXxG2GIhYPcoDL2rBJS9P8Ud1ZMy4412a" crossorigin="anonymous"></script>
@@ -97,7 +97,7 @@
             --site-overlay: rgba(2, 5, 12, 0.78);
             --site-focus: #f7dc82;
             --site-primary-glow: rgba(178, 58, 85, 0.28);
-            --site-font: 'Inter', sans-serif;
+            --site-font: 'Inter', 'Noto Sans SC', sans-serif;
             --site-radius: 24px;
             --site-space: 1;
             --site-type: 1;
@@ -885,6 +885,7 @@
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i> Simpan Hasil Stock Opname
                 </button>
                 <p id="so-summary" class="text-[11px] font-semibold text-slate-500"></p>
+                <p id="so-count-progress" class="text-[11px] font-bold text-emerald-700" aria-live="polite"></p>
             </div>
             <div class="lg:col-span-7 xl:col-span-8 bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -894,6 +895,8 @@
                         <button type="button" onclick="focusFirstSoCount()" class="px-3 py-2 rounded-xl bg-blue-950 text-white text-[11px] font-extrabold">Mulai hitung</button>
                     </div>
                 </div>
+                <input type="search" id="so-item-search" oninput="filterSoItems(this.value)" placeholder="Cari kode atau nama barang..."
+                    aria-label="Cari barang untuk stock opname" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold">
                 <div id="so-items-list" class="space-y-2.5 sm:max-h-[520px] sm:overflow-y-auto sm:pr-1"></div>
             </div>
         </div>
@@ -1038,10 +1041,15 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 <div id="dashboard-activity-card" class="bg-white rounded-3xl border border-slate-200 p-5">
                     <h3 class="text-sm font-extrabold text-slate-900 mb-3">Aktivitas Transaksi Lapangan Terbaru</h3>
                     <div id="dashboard-recent-tx" class="divide-y divide-slate-100 text-xs"></div>
+                </div>
+                <div class="bg-white rounded-3xl border border-emerald-200 p-5">
+                    <h3 class="text-sm font-extrabold text-slate-900 mb-1">Barang Masuk Terbaru</h3>
+                    <p class="text-[10px] text-slate-500 mb-3">Penerimaan stok terakhir berdasarkan riwayat transaksi</p>
+                    <div id="dashboard-recent-inbound" class="space-y-2 text-xs"></div>
                 </div>
                 <div class="bg-white rounded-3xl border border-slate-200 p-5">
                     <h3 class="text-sm font-extrabold text-slate-900 mb-3">Pantauan Kedaluwarsa (FEFO)</h3>
@@ -1147,16 +1155,16 @@
             <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
                     <h3 class="text-base font-extrabold text-slate-900">Pemantauan Kartu Stok per Kontainer</h3>
-                    <p class="text-xs text-slate-500">Matriks pergerakan harian (Stok Awal, Masuk, Keluar, Saldo) per kontainer sesuai format pemantauan.</p>
+                    <p class="text-xs text-slate-500">Matriks pergerakan harian. Ekspor dan cetak mengikuti filter kontainer, status, barang, dan periode di bawah.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <select id="sc-filter-container" onchange="renderStockCardMatrix()" aria-label="Filter kontainer kartu stok" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-extrabold"></select>
-                    <select id="sc-filter-status" onchange="renderStockCardMatrix()" aria-label="Filter status barang kartu stok" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
-                        <option value="ACTIVE" selected>Barang aktif (default)</option>
+                    <select id="sc-filter-status" onchange="renderStockCardMatrix()" aria-label="Filter status barang kartu stok; filter ini juga berlaku untuk ekspor" title="Filter ini juga berlaku untuk ekspor dan cetak" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
+                        <option value="ACTIVE" selected>Barang aktif (default untuk cetak)</option>
                         <option value="ARCHIVED">Barang nonaktif</option>
                         <option value="ALL">Semua status</option>
                     </select>
-                    <select id="sc-filter-item" onchange="renderStockCardMatrix()" aria-label="Pilih barang kartu stok" class="max-w-[260px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
+                    <select id="sc-filter-item" onchange="renderStockCardMatrix()" aria-label="Pilih barang kartu stok; pilihan ini juga berlaku untuk ekspor" title="Pilih satu barang atau semua; filter ini juga berlaku untuk ekspor dan cetak" class="max-w-[260px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
                         <option value="ALL">Semua barang</option>
                     </select>
                     <select id="sc-history-month" onchange="renderStockCardMatrix()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold"></select>
@@ -2840,6 +2848,7 @@
             }
             syncItemModalTitle();
         }
+        window.applyLanguage = applyLanguage;
 
         window.toggleLanguage = () => {
             try { localStorage.setItem(LANGUAGE_STORAGE_KEY, currentLanguage() === 'zh' ? 'id' : 'zh'); } catch {}
@@ -4565,10 +4574,11 @@
             const summary = document.getElementById('so-summary');
             if (summary) summary.textContent = `${items.length} SKU aktif siap dihitung pada ${code || '-'}.`;
             list.innerHTML = items.map(it => `
-                <div class="p-3 rounded-2xl border border-slate-200 grid grid-cols-12 gap-2 items-center">
+                <div data-so-row data-so-search="${escapeHtml([it.sku, it.name, it.nameZh, it.containerCode].join(' ').toLocaleLowerCase('id-ID'))}" class="p-3 rounded-2xl border border-slate-200 grid grid-cols-12 gap-2 items-center">
                     <div class="col-span-12 sm:col-span-6 min-w-0">
                         <span class="text-[10px] font-mono font-bold text-slate-500">${escapeHtml(it.sku)}</span>
                         <p class="text-xs font-black text-slate-900 truncate">${escapeHtml(it.name)}</p>
+                        ${it.nameZh ? `<p class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(it.nameZh)}</p>` : ''}
                         <p class="text-[10px] text-slate-500">Stok sistem: <strong id="so-system-${escapeHtml(it.id)}">${escapeHtml(it.currentStock)}</strong> ${escapeHtml(it.unit)}</p>
                     </div>
                     <div class="col-span-6 sm:col-span-3">
@@ -4582,17 +4592,37 @@
                     </div>
                 </div>
             `).join('') || `<p class="text-xs text-slate-400 py-6 text-center">${store.containers.length ? 'Tidak ada barang aktif di kontainer ini.' : 'Belum ada kontainer terdaftar di Pusat Kontrol.'}</p>`;
+            filterSoItems(document.getElementById('so-item-search')?.value || '');
             refreshIcons();
         };
+
+        window.filterSoItems = (value) => {
+            const query = String(value || '').trim().toLocaleLowerCase('id-ID');
+            document.querySelectorAll('#so-items-list [data-so-row]').forEach(row => {
+                row.classList.toggle('hidden', query !== '' && !row.dataset.soSearch.includes(query));
+            });
+            updateSoProgress();
+        };
+
+        function updateSoProgress() {
+            const rows = [...document.querySelectorAll('#so-items-list [data-so-row]')];
+            const inputs = rows.map(row => row.querySelector('input[data-item-id]')).filter(Boolean);
+            const counted = inputs.filter(input => input.value.trim() !== '').length;
+            const visible = rows.filter(row => !row.classList.contains('hidden')).length;
+            const progress = document.getElementById('so-count-progress');
+            if (progress) progress.textContent = `${counted} dari ${inputs.length} barang sudah diisi · ${visible} ditampilkan`;
+        }
 
         window.fillSoCountsFromSystem = () => {
             document.querySelectorAll('#so-items-list input[data-item-id]').forEach(input => {
                 input.value = input.placeholder;
-                updateSoDiff(input);
+                updateSoDiff(input, false);
             });
+            updateSoProgress();
         };
 
-        window.focusFirstSoCount = () => document.querySelector('#so-items-list input[data-item-id]')?.focus();
+        window.focusFirstSoCount = () => [...document.querySelectorAll('#so-items-list input[data-item-id]')]
+            .find(input => !input.closest('[data-so-row]')?.classList.contains('hidden'))?.focus();
 
         function collectStockOpnameCounts(entries, items) {
             const counts = [];
@@ -4611,7 +4641,7 @@
             return { counts, rows, error: false, errorItemId: '' };
         }
 
-        window.updateSoDiff = (input) => {
+        window.updateSoDiff = (input, refreshProgress = true) => {
             const itemId = input.dataset.itemId;
             const systemStock = Number(document.getElementById(`so-system-${itemId}`)?.textContent || '0');
             const actual = Number(input.value);
@@ -4620,16 +4650,19 @@
             if (input.value.trim() === '') {
                 el.textContent = 'Dilewati';
                 el.className = 'text-xs font-bold text-slate-400';
+                if (refreshProgress) updateSoProgress();
                 return;
             }
             if (!Number.isSafeInteger(actual) || actual < 0) {
                 el.textContent = '—';
                 el.className = 'text-xs font-black text-slate-400';
+                if (refreshProgress) updateSoProgress();
                 return;
             }
             const diff = actual - systemStock;
             el.textContent = diff === 0 ? '0' : `${diff > 0 ? '+' : ''}${diff}`;
             el.className = `text-xs font-black ${diff === 0 ? 'text-slate-400' : (diff > 0 ? 'text-emerald-700' : 'text-red-600')}`;
+            if (refreshProgress) updateSoProgress();
         };
 
         window.submitSoPanel = async () => {
@@ -6636,6 +6669,31 @@
                 }).join('') || `<p class="text-slate-400 py-4 text-center">Belum ada transaksi tercatat.</p>`;
             }
 
+            const inboundEl = document.getElementById('dashboard-recent-inbound');
+            if (inboundEl) {
+                const recentInbound = [...store.transactions]
+                    .filter(transaction => Number(transaction.qtyIn || 0) > 0)
+                    .sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0))
+                    .slice(0, 5);
+                inboundEl.innerHTML = recentInbound.map(transaction => {
+                    const item = store.items.find(record => record.id === transaction.itemId);
+                    const timestamp = Number(transaction.timestamp);
+                    const date = Number.isFinite(timestamp) && timestamp > 0
+                        ? new Date(timestamp).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                        : '-';
+                    return `
+                        <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="font-bold text-slate-900 line-clamp-2">${escapeHtml(transaction.itemName || item?.name || 'Barang Dihapus')}</span>
+                                <span class="shrink-0 rounded-lg bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800">+${Number(transaction.qtyIn).toLocaleString('id-ID')} ${escapeHtml(transaction.itemUnit || item?.unit || '')}</span>
+                            </div>
+                            <p class="mt-1 text-[10px] text-slate-500">${escapeHtml(transaction.containerCode || '-')} · ${escapeHtml(date)}</p>
+                            <p class="text-[10px] text-slate-500 line-clamp-1">${escapeHtml(transaction.note || transaction.actor || 'Penerimaan stok')}</p>
+                        </div>
+                    `;
+                }).join('') || '<p class="py-4 text-center text-slate-400">Belum ada barang masuk.</p>';
+            }
+
             // FEFO Alert List
             const fefoEl = document.getElementById('dashboard-fefo-list');
             if (fefoEl) {
@@ -6840,9 +6898,10 @@
             const file = input.files?.[0];
             if (!file) return;
             try {
-                setItemPhotoPreview(await live3dCompressImage(file, 720, 0.78));
-            } catch {
-                showToast('Foto barang tidak dapat diproses.', 'error');
+                setItemPhotoPreview(await live3dCompressImage(file, 512, 0.72));
+            } catch (error) {
+                const message = live3dPhotoErrorMessage(error, 'Foto barang');
+                if (message) showToast(message, 'error');
             } finally {
                 input.value = '';
             }
@@ -6948,8 +7007,16 @@
                 showToast(cloudErrorMessage(error), 'error');
                 return;
             }
-            live3dSaveItemMeta(itemId, dims);
-            showToast(existing ? 'Data barang berhasil diperbarui!' : 'Barang master baru berhasil ditambahkan!', 'success');
+            let photoSaveError = null;
+            try {
+                live3dSaveItemMeta(itemId, dims);
+            } catch (error) {
+                photoSaveError = error;
+            }
+            showToast(photoSaveError
+                ? `Data barang tersimpan, tetapi ${live3dPhotoErrorMessage(photoSaveError, 'Foto/dimensi 3D') || 'penyimpanan perangkat penuh.'}`
+                : existing ? 'Data barang berhasil diperbarui!' : 'Barang master baru berhasil ditambahkan!',
+            photoSaveError ? 'error' : 'success');
             closeModal('modal-item-crud');
             renderControlViews();
         };

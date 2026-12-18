@@ -1,16 +1,16 @@
 const FIELD_ALIASES = {
-  sku: ['sku', 'kodeitem', 'kodebarang', 'kode', 'barcode', 'itemcode', 'kodesku', 'partnumber', 'nomorbarang'],
-  name: ['namaitem', 'namabarang', 'nama', 'name', 'itemname', 'namaproduk', 'produk', 'productname', 'deskripsi', 'description', 'item'],
-  nameZh: ['namachina', 'namamandarin', 'chinesename', 'namezh', 'namacina'],
-  category: ['kategori', 'category', 'grup', 'group', 'kelompok', 'jenis'],
-  unit: ['satuan', 'uom', 'unit', 'unitsatuan', 'kemasan'],
-  containerCode: ['kodekontainer', 'kontainer', 'container', 'containercode', 'kodelokasi', 'lokasi', 'rak', 'bin'],
-  currentStock: ['stokawal', 'stockawal', 'stok', 'stock', 'stokawalmasuk', 'quantity', 'qty', 'jumlah', 'stokmasuk'],
-  minStock: ['safetystock', 'stokminimum', 'stockminimum', 'stokmin', 'minstock', 'minimumstock', 'stokminimal', 'batasminimal'],
-  leadTimeDays: ['leadtimehari', 'leadtime', 'waktutunggu', 'leadtimeorder', 'lamapemesanan'],
-  buyPrice: ['hargabeli', 'harga', 'hargamodal', 'buyprice', 'price', 'hargasatuan', 'hargaperunit'],
-  supplier: ['supplierutama', 'supplier', 'pemasok', 'vendor'],
-  expiryDate: ['tanggalkadaluarsa', 'tanggalexpired', 'kadaluarsa', 'kedaluwarsa', 'expiredate', 'expiry', 'exp', 'expdate', 'tglkadaluarsa', 'tanggalkedaluwarsa', 'expired'],
+  sku: ['sku', 'kodeitem', 'kodebarang', 'kode', 'barcode', 'itemcode', 'kodesku', 'partnumber', 'nomorbarang', '商品编码', '商品代码', '物料编码', '货号', '条码'],
+  name: ['namaitem', 'namabarang', 'nama', 'name', 'itemname', 'namaproduk', 'produk', 'productname', 'deskripsi', 'description', 'item', '商品名称', '货品名称', '产品名称'],
+  nameZh: ['namachina', 'namamandarin', 'chinesename', 'namezh', 'namacina', '中文名称', '中文名', '商品中文名称'],
+  category: ['kategori', 'category', 'grup', 'group', 'kelompok', 'jenis', '类别', '分类'],
+  unit: ['satuan', 'uom', 'unit', 'unitsatuan', 'kemasan', '单位'],
+  containerCode: ['kodekontainer', 'kontainer', 'container', 'containercode', 'kodelokasi', 'lokasi', 'rak', 'bin', '集装箱', '容器编码'],
+  currentStock: ['stokawal', 'stockawal', 'stok', 'stock', 'stokawalmasuk', 'quantity', 'qty', 'jumlah', 'stokmasuk', '库存', '当前库存', '初始库存', '数量'],
+  minStock: ['safetystock', 'stokminimum', 'stockminimum', 'stokmin', 'minstock', 'minimumstock', 'stokminimal', 'batasminimal', '最低库存', '安全库存'],
+  leadTimeDays: ['leadtimehari', 'leadtime', 'waktutunggu', 'leadtimeorder', 'lamapemesanan', '交货天数'],
+  buyPrice: ['hargabeli', 'harga', 'hargamodal', 'buyprice', 'price', 'hargasatuan', 'hargaperunit', '采购价', '购买价格'],
+  supplier: ['supplierutama', 'supplier', 'pemasok', 'vendor', '供应商'],
+  expiryDate: ['tanggalkadaluarsa', 'tanggalexpired', 'kadaluarsa', 'kedaluwarsa', 'expiredate', 'expiry', 'exp', 'expdate', 'tglkadaluarsa', 'tanggalkedaluwarsa', 'expired', '到期日期', '有效期'],
 };
 
 const HEADER_FIELDS = new Map();
@@ -35,7 +35,7 @@ export function normalizeHeader(value) {
   return normalizeText(value)
     .toLowerCase()
     .replace(/\([^)]*\)/g, '')
-    .replace(/[^a-z0-9]+/g, '');
+    .replace(/[^\p{L}0-9]+/gu, '');
 }
 
 export function parseImportNumber(value) {
