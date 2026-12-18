@@ -725,6 +725,10 @@
                 <span class="hidden sm:flex px-3 py-2 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 text-[11px] font-bold items-center gap-1.5">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-300"></i> Identitas Terkunci Akun Cloud
                 </span>
+                <button type="button" id="btn-return-control" onclick="returnAdminFromBulkOpname()"
+                    class="hidden w-full sm:w-auto min-h-11 px-4 py-2 rounded-xl border border-slate-600 bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+                    Kembali ke Pusat Kontrol
+                </button>
                 <button type="button" onclick="toggleCameraScanner()"
                     class="w-full sm:w-auto min-h-11 px-4 py-2 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pindai Kamera
@@ -1075,7 +1079,10 @@
                         <i data-lucide="upload-cloud" class="w-4 h-4 text-gold-400"></i> Unggah Massal (Excel/CSV)
                     </button>
                     <button type="button" onclick="openOpnameModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white font-extrabold flex items-center gap-1.5">
-                        <i data-lucide="clipboard-check" class="w-4 h-4 text-gold-400"></i> Stok Opname
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-gold-400"></i> Opname 1 Barang
+                    </button>
+                    <button type="button" onclick="openAdminBulkStockOpname()" class="px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="list-checks" class="w-4 h-4"></i> Opname Banyak Barang
                     </button>
                     <button type="button" onclick="openItemModal()" class="px-3.5 py-2.5 rounded-xl bg-gold-600 hover:bg-gold-700 text-white font-extrabold flex items-center gap-1.5">
                         <i data-lucide="plus" class="w-4 h-4"></i> Tambah Barang
@@ -4959,6 +4966,25 @@
             document.getElementById('control-admin-email').textContent = activeControlAdmin.email;
             switchControlTab('dashboard');
         }
+
+        window.openAdminBulkStockOpname = () => {
+            if (!activeControlAdmin || !cloudCanManage()) {
+                showToast('Opname massal hanya tersedia untuk admin dan pemilik.', 'error');
+                return;
+            }
+            document.getElementById('field-operator-name').textContent = activeControlAdmin.name;
+            document.getElementById('field-shift-label').textContent = 'Opname Admin';
+            document.getElementById('btn-return-control')?.classList.remove('hidden');
+            showOnlyView('view-field');
+            switchFieldTab('so');
+        };
+
+        window.returnAdminFromBulkOpname = () => {
+            if (!activeControlAdmin) return;
+            document.getElementById('btn-return-control')?.classList.add('hidden');
+            showOnlyView('view-control');
+            switchControlTab('inventory');
+        };
 
         window.switchControlTab = (tab) => {
             ['dashboard', 'inventory', 'containers', 'stockcard', 'autoorder', 'outstanding', 'assets', 'bincard', 'cloud', 'summary', 'live3d'].forEach(t => {
