@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; manifest-src 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#070b14">
+    <title>Panel Pemilik · GudangSembako Cloud Pro</title>
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        (() => {
+            const storageKey = 'gudangsembako-theme-v1';
+            const themes = ['obsidian', 'abyss', 'crimson', 'forest', 'daylight', 'mint', 'sand', 'lavender', 'graphite', 'midnight', 'emerald', 'plum', 'slate', 'noir'];
+            let selected = 'obsidian';
+            try { const saved = localStorage.getItem(storageKey); if (themes.includes(saved)) selected = saved; } catch {}
+            document.documentElement.dataset.theme = selected;
+        })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes-extra.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen" style="background:var(--site-bg);color:var(--site-fg);">
+    <header class="sticky top-0 z-40 border-b" style="background:var(--site-bg-deep);border-color:var(--site-border);">
+        <div class="max-w-[1180px] 2xl:max-w-[1400px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="gsCtlBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1b2743"/><stop offset="1" stop-color="#0a1120"/>
+                        </linearGradient>
+                        <linearGradient id="gsCtlT" x1="0" y1="0" x2="0.8" y2="1">
+                            <stop offset="0" stop-color="#ffebb5"/><stop offset="1" stop-color="#f7d88f"/>
+                        </linearGradient>
+                        <linearGradient id="gsCtlL" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#d9ab55"/><stop offset="1" stop-color="#c19440"/>
+                        </linearGradient>
+                        <linearGradient id="gsCtlR" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#a67a33"/><stop offset="1" stop-color="#8a6226"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#gsCtlBg)" stroke="#e8c47c" stroke-opacity="0.42"/>
+                    <ellipse cx="24" cy="40.4" rx="10.5" ry="1.7" fill="#000" opacity="0.42"/>
+                    <polygon points="24,11.6 37.2,18.2 24,24.8 10.8,18.2" fill="url(#gsCtlT)"/>
+                    <polygon points="10.8,18.2 24,24.8 24,32.4 10.8,25.8" fill="url(#gsCtlL)"/>
+                    <polygon points="24,24.8 37.2,18.2 37.2,25.8 24,32.4" fill="url(#gsCtlR)"/>
+                    <path d="M10.8 18.2 24 24.8 37.2 18.2M24 24.8v7.6M10.8 22 24 28.6 37.2 22" fill="none" stroke="#0b1322" stroke-width="1.1" opacity="0.9"/>
+                    <path d="M24 11.6 10.8 18.2M24 11.6l13.2 6.6" fill="none" stroke="#ffe7a8" stroke-width="0.9" opacity="0.85" stroke-linecap="round"/>
+                </svg>
+                <div class="min-w-0">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--site-warm);">Khusus Pemilik</p>
+                    <h1 class="text-sm sm:text-base font-black leading-tight" style="color:var(--site-fg-strong);">Panel Kontrol GudangSembako</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="owner-badge" class="hidden px-2.5 py-1 rounded-full text-[10px] font-extrabold" style="background:var(--site-success-bg);color:var(--site-success-strong);border:1px solid var(--site-success-border);">Pemilik terverifikasi</span>
+                <a href="index.html" class="px-3 py-2 rounded-xl text-xs font-extrabold" style="border:1px solid var(--site-border);color:var(--site-fg);background:var(--site-surface);">Buka Aplikasi</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="control-shell py-5 space-y-4">
+        <section id="gate-loading" class="control-section text-center py-14">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl animate-pulse" style="background:var(--site-primary-glow);color:var(--site-primary);">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+            </div>
+            <h2 class="mt-3 text-base font-black" style="color:var(--site-fg-strong);">Memeriksa akses pemilik…</h2>
+            <p class="mt-1 text-xs" style="color:var(--site-muted);">Panel ini hanya dapat dibuka oleh akun pemilik organisasi.</p>
+        </section>
+
+        <section id="gate-login" class="control-section hidden max-w-xl mx-auto text-center py-10">
+            <h2 class="text-lg font-black" style="color:var(--site-fg-strong);">Masuk sebagai pemilik</h2>
+            <p class="mt-2 text-xs leading-relaxed" style="color:var(--site-muted);">Gunakan akun GitHub pemilik yang sama dengan aplikasi utama. Operator dan admin tidak dapat membuka halaman ini.</p>
+            <button id="btn-github-login" type="button" class="mt-5 w-full min-h-12 rounded-2xl px-4 text-sm font-extrabold" style="background:var(--site-fg-strong);color:var(--site-bg);">
+                Masuk dengan GitHub
+            </button>
+            <button id="btn-retry-session" type="button" class="mt-2 w-full min-h-11 rounded-2xl px-4 text-xs font-extrabold" style="border:1px solid var(--site-border);color:var(--site-fg);background:var(--site-surface-2);">
+                Saya sudah masuk di aplikasi — periksa ulang
+            </button>
+            <p id="gate-login-error" class="mt-3 text-xs font-bold hidden" style="color:var(--site-danger-strong);"></p>
+        </section>
+
+        <section id="gate-denied" class="control-section hidden max-w-xl mx-auto py-10">
+            <h2 class="text-lg font-black text-center" style="color:var(--site-danger-strong);">Akses ditolak</h2>
+            <p id="gate-denied-message" class="mt-2 text-xs leading-relaxed text-center" style="color:var(--site-muted);">Akun ini tidak memiliki peran pemilik pada organisasi mana pun. Panel kontrol hanya tersedia untuk pemilik. Hubungi pemilik jika Anda memerlukan perubahan pengaturan.</p>
+            <div class="mt-5 flex flex-wrap justify-center gap-2">
+                <a href="index.html" class="px-4 py-2.5 rounded-xl text-xs font-extrabold" style="background:var(--site-primary);color:var(--site-on-accent);">Kembali ke aplikasi</a>
+                <button id="btn-denied-switch" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold" style="border:1px solid var(--site-border);color:var(--site-fg);background:var(--site-surface-2);">Ganti akun</button>
+            </div>
+        </section>
+
+        <div id="panel" class="hidden space-y-4">
+            <section class="control-section">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--site-muted);">Organisasi terverifikasi</p>
+                        <h2 id="org-name" class="text-lg font-black mt-0.5" style="color:var(--site-fg-strong);">—</h2>
+                        <p id="owner-email" class="text-[11px] font-mono break-all" style="color:var(--site-muted);">—</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="save-status" class="control-status">Tersimpan</span>
+                        <button id="btn-save-now" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold" style="background:var(--site-primary);color:var(--site-on-accent);">Terapkan sekarang</button>
+                    </div>
+                </div>
+                <div class="control-note mt-3">Pengaturan disimpan di perangkat ini dan langsung dipakai aplikasi pada origin yang sama. Untuk perangkat operator lain, buka panel ini di perangkat tersebut, atau gunakan Ekspor/Impor pengaturan di bagian bawah.</div>
+            </section>
+
+            <section class="control-section">
+                <h2>Identitas &amp; pengumuman</h2>
+                <p class="hint">Teks ini tampil di aplikasi untuk seluruh perangkat yang memakai pengaturan ini.</p>
+                <div class="control-grid mt-3">
+                    <label class="control-field">
+                        <span>Label gudang</span>
+                        <input data-path="identity.warehouseLabel" maxlength="60" placeholder="Contoh: Gudang Utama Kayong">
+                    </label>
+                    <label class="control-field">
+                        <span>Pengumuman header</span>
+                        <input data-path="identity.announcement" maxlength="160" placeholder="Contoh: Stok opname Jumat pukul 14.00">
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Tampilan default</h2>
+                <p class="hint">Nilai ini dipakai saat perangkat belum pernah memilih tema atau bahasa.</p>
+                <div class="control-grid mt-3">
+                    <label class="control-field">
+                        <span>Tema awal</span>
+                        <select data-path="appearance.defaultTheme"></select>
+                    </label>
+                    <label class="control-field">
+                        <span>Bahasa awal</span>
+                        <select data-path="appearance.defaultLanguage">
+                            <option value="id">Indonesia</option>
+                            <option value="zh">中文</option>
+                        </select>
+                    </label>
+                    <label class="control-field">
+                        <span>Kerapatan tampilan</span>
+                        <select data-path="appearance.density">
+                            <option value="compact">Padat</option>
+                            <option value="comfortable">Nyaman</option>
+                            <option value="spacious">Lega</option>
+                        </select>
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="appearance.animations">
+                        <span><strong>Animasi antarmuka</strong><span class="small">Matikan untuk perangkat lambat atau mode hemat baterai.</span></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Modul pusat kontrol</h2>
+                <p class="hint">Nonaktifkan modul yang tidak dipakai. Tab yang dimatikan disembunyikan dari pusat kontrol.</p>
+                <div id="module-grid" class="control-grid mt-3"></div>
+            </section>
+
+            <section class="control-section">
+                <h2>Tombol &amp; fasilitas aplikasi</h2>
+                <div id="extras-grid" class="control-grid mt-3"></div>
+            </section>
+
+            <section class="control-section">
+                <h2>Mode operator sederhana</h2>
+                <p class="hint">Operator melihat panduan tiga langkah, target sentuh lebih besar, dan hanya fitur lapangan yang dipilih.</p>
+                <div id="operator-grid" class="control-grid mt-3"></div>
+            </section>
+
+            <section class="control-section">
+                <h2>Penyimpanan &amp; performa</h2>
+                <div class="control-grid mt-3">
+                    <label class="control-field">
+                        <span>Jeda simpan lokal (ms)</span>
+                        <input type="number" min="120" max="2000" step="30" data-path="storage.debounceMs">
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="storage.lazyPanels">
+                        <span><strong>Render panel aktif saja</strong><span class="small">Mempercepat refresh dengan merender tab yang sedang dibuka.</span></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Keamanan sesi</h2>
+                <p class="hint">Kunci otomatis menutup antarmuka dan meminta pemilik atau operator masuk kembali setelah tidak ada aktivitas.</p>
+                <div class="control-grid mt-3">
+                    <label class="control-field">
+                        <span>Kunci otomatis (menit, 0 = mati)</span>
+                        <input type="number" min="0" max="240" step="1" data-path="security.idleLockMinutes">
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="security.lockOnHidden">
+                        <span><strong>Kunci saat aplikasi ditinggalkan</strong><span class="small">Kunci ketika tab disembunyikan lebih dari 5 menit.</span></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Riwayat &amp; koreksi transaksi</h2>
+                <p class="hint">Saat aktif, pemilik dan admin dapat mengoreksi atau menghapus baris riwayat pergerakan, serta membersihkan seluruh riwayat. Stok saat ini tetap disesuaikan otomatis dan tidak boleh menjadi negatif. Operator tetap tidak dapat mengubah riwayat.</p>
+                <div class="control-grid mt-3">
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="history.allowEdit">
+                        <span><strong>Izinkan edit &amp; hapus riwayat</strong><span class="small">Menampilkan tombol koreksi dan hapus pada tabel Riwayat Pergerakan di perangkat ini.</span></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Peta 3D</h2>
+                <div class="control-grid mt-3">
+                    <label class="control-field">
+                        <span>Kualitas render</span>
+                        <select data-path="live3d.quality">
+                            <option value="low">Ringan</option>
+                            <option value="medium">Seimbang</option>
+                            <option value="high">Maksimal</option>
+                        </select>
+                    </label>
+                    <label class="control-field">
+                        <span>Jenis kontainer</span>
+                        <select data-path="live3d.containerPreset">
+                            <option value="auto">Otomatis dari data</option>
+                            <option value="20">20 ft</option>
+                            <option value="40">40 ft</option>
+                        </select>
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="live3d.showOperators">
+                        <span><strong>Tampilkan operator</strong><span class="small">Avatar bergerak mengikuti transaksi harian.</span></span>
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="live3d.showLabels">
+                        <span><strong>Tampilkan label volume</strong><span class="small">Label SKU, unit, dan volume pada rak.</span></span>
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="live3d.cutaway">
+                        <span><strong>Potongan dinding</strong><span class="small">Dinding dekat kamera dibuka agar isi kontainer terlihat.</span></span>
+                    </label>
+                    <label class="control-toggle">
+                        <input type="checkbox" data-path="live3d.autoRotate">
+                        <span><strong>Putar otomatis</strong><span class="small">Kamera berputar pelan saat peta dibuka.</span></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2>Ekspor, impor, dan reset</h2>
+                <p class="hint">Gunakan file JSON untuk menyalin pengaturan ke perangkat lain atau sebagai cadangan.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <button id="btn-export" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold" style="background:var(--site-success);color:#fff;">Ekspor pengaturan</button>
+                    <label class="px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer" style="border:1px solid var(--site-border);color:var(--site-fg);background:var(--site-surface-2);">
+                        Impor pengaturan
+                        <input id="import-file" type="file" accept="application/json,.json" class="hidden">
+                    </label>
+                    <button id="btn-copy" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold" style="border:1px solid var(--site-border);color:var(--site-fg);background:var(--site-surface-2);">Salin JSON</button>
+                    <button id="btn-reset" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold control-danger" style="border-width:1px;">Reset ke default</button>
+                </div>
+                <p id="transfer-note" class="mt-2 text-[11px] font-semibold" style="color:var(--site-muted);"></p>
+            </section>
+
+            <p class="text-center text-[10px] pb-6" style="color:var(--site-muted);">Panel pemilik terpisah dari halaman admin dan operator. Tidak ada kunci rahasia yang disimpan di halaman ini.</p>
+        </div>
+    </main>
+
+    <div id="toast" class="hidden fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-2xl px-4 py-3 text-xs font-bold shadow-2xl" role="status" style="background:var(--site-surface);border:1px solid var(--site-border);color:var(--site-fg);"></div>
+
+    <script src="settings.js"></script>
+    <script type="module">
+        const SUPABASE_URL = 'https://xxlrwofgmhedbvyrowee.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6yDDRYbLdIuJLqu9Le4x6w_0YnmwcsU';
+        const CLOUD_API_BASE = `${SUPABASE_URL}/functions/v1/app-proxy`;
+        const CLOUD_ORG_KEY = 'gscp_cloud_organization';
+        const THEME_LABELS = {
+            obsidian: 'Obsidian', abyss: 'Abyss', crimson: 'Crimson', forest: 'Forest',
+            daylight: 'Daylight', mint: 'Mint', sand: 'Sand', lavender: 'Lavender',
+            graphite: 'Graphite', midnight: 'Midnight', emerald: 'Emerald', plum: 'Plum',
+            slate: 'Slate', noir: 'Noir',
+        };
+        const MODULES = [
+            ['dashboard', 'Dasbor & Analitik', 'KPI, grafik arus barang, dan ringkasan cerdas.'],
+            ['inventory', 'Master Barang & Unggah', 'Daftar barang, impor XLSX, harga, dan status.'],
+            ['containers', 'Kontainer & Barcode', 'Data kontainer, barcode, dan label.'],
+            ['stockcard', 'Kartu Stok Kontainer', 'Mutasi harian dan rekap 12 bulan.'],
+            ['autoorder', 'Order Otomatis', 'Kalkulator kebutuhan restok.'],
+            ['outstanding', 'Pesanan Tertunda', 'Pesanan masuk/keluar yang belum selesai.'],
+            ['assets', 'Aset Vendor', 'LPG, keranjang, palet, dan kewajiban kembali.'],
+            ['bincard', 'Kartu Stok Digital', 'Kartu stok per barang dan ekspor PDF.'],
+            ['cloud', 'Cloud & HP', 'Organisasi, undangan, operator, dan sinkronisasi.'],
+            ['summary', 'Ringkasan Inventori', 'Matriks kontainer, alokasi, dan ledger.'],
+            ['live3d', 'Peta 3D Langsung', 'Rak kontainer, palet, dan operator bergerak.'],
+        ];
+        const EXTRAS = [
+            ['themeButton', 'Tombol tema', 'Ikon palet di header.'],
+            ['languageButton', 'Tombol bahasa', 'Pergantian Indonesia / 中文.'],
+            ['installButton', 'Tombol pasang aplikasi', 'Instalasi PWA di perangkat.'],
+            ['refreshButton', 'Tombol muat ulang', 'Sinkronisasi manual data cloud.'],
+            ['exportAllButton', 'Ekspor semua lembar', 'Unduh seluruh data sebagai XLSX.'],
+            ['scanner', 'Pemindai kamera', 'Pindai barcode kontainer dengan kamera.'],
+            ['photoInput', 'Input foto barang', 'Unggah foto asli untuk dimensi/tekstur 3D.'],
+        ];
+        const OPERATOR = [
+            ['simpleMode', 'Mode sederhana', 'Panduan tiga langkah dan target sentuh besar.'],
+            ['scanner', 'Scanner operator', 'Tombol pindai kamera di mode lapangan.'],
+            ['outstandingTab', 'Tab pesanan tertunda', 'Operator dapat mencatat realisasi pesanan.'],
+            ['assetsTab', 'Tab aset vendor', 'Operator dapat mencatat mutasi aset.'],
+            ['activityTimeline', 'Linimasa aktivitas 3D', 'Daftar transaksi pada peta 3D.'],
+            ['kpiStrip', 'Strip KPI lapangan', 'Ringkasan cepat di atas halaman operator.'],
+        ];
+
+        const byId = id => document.getElementById(id);
+        const show = (node, visible) => node?.classList.toggle('hidden', !visible);
+        const getPath = (object, path) => path.split('.').reduce((value, key) => value && typeof value === 'object' ? value[key] : undefined, object);
+        const escapeXml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+        let supabase = null;
+        let session = null;
+        let ownerOrganization = null;
+        let saveTimer = null;
+        let ownerCheckVersion = 0;
+
+        function resolveOwnerOrganization(organizations, activeOrganizationId) {
+            if (activeOrganizationId) {
+                return organizations.find(organization =>
+                    organization.id === activeOrganizationId && organization.role === 'owner'
+                ) || null;
+            }
+            const ownedOrganizations = organizations.filter(organization => organization.role === 'owner');
+            return ownedOrganizations.length === 1 ? ownedOrganizations[0] : null;
+        }
+
+        function toast(message, isError = false) {
+            const node = byId('toast');
+            if (!node) return;
+            node.textContent = message;
+            node.style.borderColor = isError ? 'var(--site-danger-border)' : 'var(--site-border)';
+            node.style.color = isError ? 'var(--site-danger-strong)' : 'var(--site-fg)';
+            show(node, true);
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(() => show(node, false), 2600);
+        }
+
+        function markSaved() {
+            const node = byId('save-status');
+            if (!node) return;
+            node.textContent = 'Tersimpan ✓';
+            clearTimeout(markSaved.timer);
+            markSaved.timer = setTimeout(() => { node.textContent = 'Tersimpan'; }, 1600);
+        }
+
+        function buildToggle(path, label, hint, checked) {
+            const wrapper = document.createElement('label');
+            wrapper.className = 'control-toggle';
+            const input = document.createElement('input');
+            input.type = 'checkbox';
+            input.dataset.path = path;
+            input.checked = checked !== false;
+            const text = document.createElement('span');
+            const strong = document.createElement('strong');
+            strong.textContent = label;
+            const small = document.createElement('span');
+            small.className = 'small';
+            small.textContent = hint;
+            text.append(strong, small);
+            wrapper.append(input, text);
+            return wrapper;
+        }
+
+        function renderGrids() {
+            const state = window.GudangControl.get();
+            const themeSelect = document.querySelector('select[data-path="appearance.defaultTheme"]');
+            if (themeSelect) {
+                themeSelect.innerHTML = Object.entries(THEME_LABELS)
+                    .map(([value, label]) => `<option value="${escapeXml(value)}">${escapeXml(label)}</option>`)
+                    .join('');
+            }
+            const moduleGrid = byId('module-grid');
+            moduleGrid.innerHTML = '';
+            for (const [key, label, hint] of MODULES) {
+                moduleGrid.append(buildToggle(`modules.${key}`, label, hint, state.modules[key]));
+            }
+            const extrasGrid = byId('extras-grid');
+            extrasGrid.innerHTML = '';
+            for (const [key, label, hint] of EXTRAS) {
+                extrasGrid.append(buildToggle(`extras.${key}`, label, hint, state.extras[key]));
+            }
+            const operatorGrid = byId('operator-grid');
+            operatorGrid.innerHTML = '';
+            for (const [key, label, hint] of OPERATOR) {
+                operatorGrid.append(buildToggle(`operator.${key}`, label, hint, state.operator[key]));
+            }
+            for (const field of document.querySelectorAll('[data-path]')) {
+                if (field.closest('#module-grid, #extras-grid, #operator-grid')) continue;
+                const value = getPath(state, field.dataset.path);
+                if (field.type === 'checkbox') field.checked = value !== false;
+                else field.value = value ?? '';
+            }
+        }
+
+        function syncFields() {
+            const state = window.GudangControl.get();
+            for (const field of document.querySelectorAll('[data-path]')) {
+                const value = getPath(state, field.dataset.path);
+                if (field.type === 'checkbox') field.checked = value !== false;
+                else if (document.activeElement !== field) field.value = value ?? '';
+            }
+        }
+
+        function persistField(field) {
+            if (!field?.dataset?.path) return;
+            let value = field.type === 'checkbox' ? field.checked : field.value;
+            if (field.type === 'number') value = Number(value);
+            window.GudangControl.set(field.dataset.path, value);
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(markSaved, 220);
+        }
+
+        async function verifyOwner() {
+            const checkVersion = ++ownerCheckVersion;
+            show(byId('gate-loading'), true);
+            show(byId('gate-login'), false);
+            show(byId('gate-denied'), false);
+            show(byId('panel'), false);
+            try {
+                if (!supabase) {
+                    const module = await import('./vendor/supabase.js');
+                    supabase = module.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+                }
+                const { data, error } = await supabase.auth.getSession();
+                if (checkVersion !== ownerCheckVersion) return;
+                if (error) throw error;
+                session = data?.session || null;
+                if (!session?.access_token) {
+                    show(byId('gate-loading'), false);
+                    show(byId('gate-login'), true);
+                    return;
+                }
+                const response = await fetch(`${CLOUD_API_BASE}/api/organizations`, {
+                    headers: {
+                        apikey: SUPABASE_PUBLISHABLE_KEY,
+                        Authorization: `Bearer ${session.access_token}`,
+                    },
+                    credentials: 'omit',
+                });
+                if (checkVersion !== ownerCheckVersion) return;
+                if (response.status === 401) {
+                    show(byId('gate-loading'), false);
+                    show(byId('gate-login'), true);
+                    byId('gate-login-error').textContent = 'Sesi berakhir. Silakan masuk kembali.';
+                    byId('gate-login-error').classList.remove('hidden');
+                    return;
+                }
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const payload = await response.json();
+                if (checkVersion !== ownerCheckVersion) return;
+                const activeOrganizationId = localStorage.getItem(CLOUD_ORG_KEY) || '';
+                ownerOrganization = resolveOwnerOrganization(payload.organizations || [], activeOrganizationId);
+                if (!ownerOrganization) {
+                    byId('gate-denied-message').textContent = activeOrganizationId
+                        ? 'Workspace aktif pada aplikasi bukan organisasi milik akun ini. Pilih workspace milik Anda di aplikasi, lalu panel akan mengikuti pilihan tersebut.'
+                        : (payload.organizations || []).filter(organization => organization.role === 'owner').length > 1
+                            ? 'Pilih workspace pemilik yang aktif di aplikasi utama, lalu periksa ulang panel ini agar pengaturan diterapkan pada organisasi yang benar.'
+                            : 'Akun ini tidak memiliki peran pemilik pada organisasi mana pun. Panel kontrol hanya tersedia untuk pemilik. Hubungi pemilik jika Anda memerlukan perubahan pengaturan.';
+                    show(byId('gate-loading'), false);
+                    show(byId('gate-denied'), true);
+                    return;
+                }
+                byId('gate-denied-message').textContent = 'Akun ini tidak memiliki peran pemilik pada organisasi mana pun. Panel kontrol hanya tersedia untuk pemilik. Hubungi pemilik jika Anda memerlukan perubahan pengaturan.';
+                byId('org-name').textContent = ownerOrganization.name || 'Organisasi';
+                byId('owner-email').textContent = session.user?.email || session.user?.user_metadata?.user_name || 'Pemilik';
+                show(byId('owner-badge'), true);
+                show(byId('gate-loading'), false);
+                show(byId('panel'), true);
+                renderGrids();
+            } catch (error) {
+                if (checkVersion !== ownerCheckVersion) return;
+                show(byId('gate-loading'), false);
+                show(byId('gate-login'), true);
+                byId('gate-login-error').textContent = `Gagal memeriksa akses: ${error?.message || error}`;
+                byId('gate-login-error').classList.remove('hidden');
+            }
+        }
+
+        async function startGitHubLogin() {
+            try {
+                if (!supabase) {
+                    const module = await import('./vendor/supabase.js');
+                    supabase = module.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+                }
+                const redirectTo = `${location.origin}${location.pathname}`;
+                const { error } = await supabase.auth.signInWithOAuth({
+                    provider: 'github',
+                    options: { redirectTo, scopes: 'read:user user:email', prompt: 'select_account' },
+                });
+                if (error) throw error;
+            } catch (error) {
+                byId('gate-login-error').textContent = `Tidak dapat memulai login GitHub: ${error?.message || error}. Coba masuk lewat aplikasi utama, lalu tekan "periksa ulang".`;
+                byId('gate-login-error').classList.remove('hidden');
+            }
+        }
+
+        async function signOut() {
+            try { await supabase?.auth.signOut(); } catch {}
+            session = null;
+            show(byId('gate-denied'), false);
+            show(byId('panel'), false);
+            show(byId('gate-login'), true);
+        }
+
+        function downloadSettings() {
+            const payload = window.GudangControl.exportSettings();
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `gudangsembako-control-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            byId('transfer-note').textContent = 'File pengaturan diunduh. Buka file yang sama di perangkat lain melalui tombol Impor.';
+            toast('Pengaturan diekspor');
+        }
+
+        async function copySettings() {
+            const text = JSON.stringify(window.GudangControl.exportSettings(), null, 2);
+            try {
+                await navigator.clipboard.writeText(text);
+                byId('transfer-note').textContent = 'JSON pengaturan disalin ke papan klip.';
+                toast('JSON disalin');
+            } catch {
+                byId('transfer-note').textContent = 'Papan klip tidak tersedia. Gunakan Ekspor pengaturan.';
+                toast('Papan klip tidak tersedia', true);
+            }
+        }
+
+        function readImport(file) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const payload = JSON.parse(String(reader.result || '{}'));
+                    if (!confirm('Impor pengaturan ini dan ganti pengaturan perangkat sekarang?')) return;
+                    window.GudangControl.importSettings(payload);
+                    syncFields();
+                    byId('transfer-note').textContent = 'Pengaturan berhasil diimpor dan langsung diterapkan.';
+                    toast('Pengaturan diimpor');
+                } catch (error) {
+                    toast(`File tidak valid: ${error?.message || error}`, true);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        document.addEventListener('change', event => {
+            const field = event.target.closest('[data-path]');
+            if (field) persistField(field);
+        });
+        document.addEventListener('input', event => {
+            const field = event.target.closest('[data-path]');
+            if (field && field.type !== 'checkbox' && field.tagName !== 'SELECT') persistField(field);
+        });
+
+        byId('btn-github-login').addEventListener('click', startGitHubLogin);
+        byId('btn-retry-session').addEventListener('click', verifyOwner);
+        byId('btn-denied-switch').addEventListener('click', signOut);
+        byId('btn-save-now').addEventListener('click', () => {
+            window.GudangControl.apply();
+            markSaved();
+            toast('Pengaturan diterapkan di perangkat ini');
+        });
+        byId('btn-export').addEventListener('click', downloadSettings);
+        byId('btn-copy').addEventListener('click', copySettings);
+        byId('import-file').addEventListener('change', event => {
+            const file = event.target.files?.[0];
+            if (file) readImport(file);
+            event.target.value = '';
+        });
+        byId('btn-reset').addEventListener('click', () => {
+            if (!confirm('Reset semua pengaturan panel ke default? Tindakan ini mengganti pengaturan di perangkat ini.')) return;
+            window.GudangControl.reset();
+            syncFields();
+            byId('transfer-note').textContent = 'Pengaturan dikembalikan ke default.';
+            toast('Pengaturan direset');
+        });
+
+        window.addEventListener('gudangsembako:controlchange', () => syncFields());
+        window.addEventListener('storage', event => {
+            if (event.key === CLOUD_ORG_KEY) verifyOwner();
+        });
+        verifyOwner();
+    </script>
+</body>
+</html>
